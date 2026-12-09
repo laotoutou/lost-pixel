@@ -127,6 +127,12 @@ export const config: CustomProjectConfig = {
 ```
 {% endcode %}
 
+#### Custom shots from a remote browser
+
+Custom-shot mode also accepts PNGs captured in an externally managed browser. For example, use Playwright's `chromium.connectOverCDP` with a browser-level CDP endpoint (such as the one described in the [Cloudbrowser connection documentation](https://cloudbrowser.tv/docs/connections)), capture your test fixture, and save the resulting PNG under `customShots.currentShotsPath`. Pass the authenticated endpoint via a secret environment variable, not in the config or screenshot artifacts. Close only the test-owned browser context and disconnect the capture client when finished.
+
+Use a dedicated `imagePathBaseline` for each rendering environment, for example `".lostpixel/baseline/hosted-chrome/"` in OSS mode. Keep viewport, device scale, browser version, fonts and locale consistent between baseline and comparison captures. Run `lost-pixel update` to create the baseline and then run `lost-pixel` normally to compare subsequent captures. The comparison stage reads the PNGs; it does not need to launch another browser in custom-shot-only mode.
+
 ### Holistic Visual Regression Testing mode
 
 Lost Pixel supports simultaneously using several modes to achieve visual regression testing needs. In the following example, we presume that your app packages some components you want to test with **Ladle** & some **full-page screenshots** that incorporate those components.
